@@ -1,0 +1,34 @@
+.sofaImageStage {
+  background: #111;
+}
+
+.sofaImage {
+  object-fit: contain;
+  padding: 0.75rem;
+}
+
+.wardrobeImage {
+  object-fit: contain;
+  padding: 0.75rem;
+}
+
+.viewTransition {
+  animation: matchora-view-fade-in 240ms ease-out both;
+}
+
+@keyframes matchora-view-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewTransition {
+    animation: none;
+  }
+}

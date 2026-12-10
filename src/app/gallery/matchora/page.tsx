@@ -7,6 +7,12 @@ export const metadata: Metadata = {
     "Browse Matchora furniture for storing, lounging, sleeping, and living.",
 };
 
-export default function MatchoraGalleryPage() {
-  return <MatchoraGalleryClient />;
+export default async function MatchoraGalleryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+
+  return <MatchoraGalleryClient initialCategory={category} />;
 }

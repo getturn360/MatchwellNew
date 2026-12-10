@@ -37,7 +37,13 @@ export default function BrandChooser({ collection }: { collection: Collection })
             : "Browse the craftsmanship and collections of Matchwell and Matchora."}
         </p>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-5 ">
+        <div
+          className={`mx-auto mt-14 ${
+            isProducts
+              ? "grid max-w-5xl gap-5"
+              : "grid grid-cols-2 overflow-hidden rounded-3xl border border-white/30 bg-[#171311]"
+          }`}
+        >
           {brands.map((brand, index) => (
             <Link
               key={brand.name}
@@ -45,10 +51,8 @@ export default function BrandChooser({ collection }: { collection: Collection })
               className={`group transition-colors ${
                 isProducts
                   ? "grid overflow-hidden rounded-2xl border border-white bg-charcoal shadow-lg shadow-black/20 hover:border-copper/60 md:grid-cols-[42%_1fr]"
-                  : `relative isolate grid min-h-[300px] grid-cols-1 items-center gap-6 rounded-3xl border border-white/60 bg-[#171311] px-6 py-8 text-center shadow-lg shadow-black/20 transition-colors hover:border-copper/60 md:min-h-[240px] md:gap-0 md:rounded-2xl md:px-8 md:py-7 md:text-left ${
-                      index === 0
-                        ? "md:grid-cols-[220px_minmax(0,1fr)]"
-                        : "md:grid-cols-[minmax(0,1fr)_220px]"
+                  : `relative isolate flex min-h-[400px] min-w-0 flex-col items-center justify-center gap-7 px-3 py-8 text-center transition-colors hover:bg-white/[0.04] sm:min-h-[460px] sm:px-6 md:min-h-[min(62svh,720px)] md:gap-10 ${
+                      index === 0 ? "border-r border-white/30" : ""
                     }`
               }`}
             >
@@ -56,9 +60,7 @@ export default function BrandChooser({ collection }: { collection: Collection })
                 className={`relative ${
                   isProducts
                     ? `min-h-[190px] overflow-hidden md:min-h-[260px] ${brand.background}`
-                    : `mx-auto size-40 shrink-0 rounded-full border-4 border-[#f4f1ea] bg-[#f4f1ea] shadow-xl md:size-52 ${
-                        index === 1 ? "md:order-2" : ""
-                      }`
+                    : "size-24 shrink-0 rounded-full border-4 border-[#f4f1ea] bg-[#f4f1ea] shadow-xl sm:size-32 md:size-48"
                 }`}
               >
                 <Image
@@ -76,16 +78,20 @@ export default function BrandChooser({ collection }: { collection: Collection })
                 className={`flex w-full items-center justify-between gap-5 ${
                   isProducts
                     ? "border-t border-dashed border-white/15 p-6 md:border-t-0 md:border-l md:p-8"
-                    : index === 0
-                      ? "md:order-2 md:pl-8"
-                      : "md:order-1 md:pr-8"
+                    : "flex-col items-center text-center"
                 }`}
               >
                 <div>
                   <p className="text-[10px] tracking-[0.24em] text-copper uppercase">
                     {isProducts ? "Furniture collection" : "Brand gallery"}
                   </p>
-                  <h2 className="mt-2 font-heading text-3xl tracking-[-0.04em] md:text-4xl">
+                  <h2
+                    className={`mt-2 font-heading tracking-[-0.04em] ${
+                      isProducts
+                        ? "text-3xl md:text-4xl"
+                        : "text-[clamp(1rem,5vw,2.5rem)] md:text-4xl"
+                    }`}
+                  >
                     {brand.name}
                   </h2>
                   <p className="mt-2 text-sm text-white/55">

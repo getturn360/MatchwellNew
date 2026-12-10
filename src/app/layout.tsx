@@ -38,9 +38,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${space.variable}`}>
-      <body className="bg-black antialiased">
-        <ClientShell>{children}</ClientShell>      </body>
-    </html>
+    // <html lang="en" className={`${inter.variable} ${space.variable}`}>
+    //   <body className="bg-black antialiased">
+    //     <ClientShell>{children}</ClientShell>      </body>
+    // </html>
+
+<html lang="en" className={`${inter.variable} ${space.variable}`}>
+  <head>
+    <meta
+      name="google-site-verification"
+      content="toh-TV1ze3H7JTSKPywT0pWYybQGbVQwsXeVrMismqo"
+    />
+  </head>
+
+  <body className="bg-black antialiased">
+    <ClientShell>{children}</ClientShell>
+  </body>
+</html>
+
   );
 }

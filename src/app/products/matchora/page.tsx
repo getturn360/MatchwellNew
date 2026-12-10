@@ -1,39 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import AnimatedButton from "@/components/AnimatedButton";
+import imageStyles from "@/components/MatchoraProductImage.module.css";
+import { matchoraProducts } from "@/data/matchora-products";
+import {
+  isMatchoraSofaImage,
+  isMatchoraWardrobeImage,
+} from "@/lib/matchora-images";
 
 export const metadata: Metadata = {
   title: "Matchora Products",
   description:
     "Explore the Matchora furniture collection: wardrobes, sofas, cots, and TV units.",
 };
-
-const products = [
-  {
-    group: "Storing",
-    name: "Wardrobe",
-    copy: "Thoughtful storage, designed to bring calm and character to your room.",
-    image: "/products/wardrobe.jpg",
-  },
-  {
-    group: "Lounging",
-    name: "Sofas",
-    copy: "Comfort-led seating made for gathering, relaxing, and everyday living.",
-    image: "/gallery/living.jpg",
-  },
-  {
-    group: "Sleeping",
-    name: "Cots",
-    copy: "Warm, enduring bedroom pieces made to feel at home for years.",
-    image: "/products/beds.jpg",
-  },
-  {
-    group: "Living",
-    name: "TV Unit",
-    copy: "A considered centrepiece for your living room, with space for what matters.",
-    image: "/gallery/tv-unit.jpg",
-  },
-];
 
 export default function MatchoraProductsPage() {
   return (
@@ -60,33 +40,64 @@ export default function MatchoraProductsPage() {
       </p>
 
       <div className="mt-16 grid gap-5">
-        {products.map((product, index) => (
-          <article
-            key={product.name}
-            className="overflow-hidden border border-white/10 bg-charcoal"
-          >
-            <div className="grid md:grid-cols-2">
-              <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[360px]">
-                <Image
-                  src={product.image}
-                  alt={`${product.group} ${product.name}`}
-                  fill
-                  priority={index === 0}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
+        {matchoraProducts.map((product, index) => {
+          const isSofaImage = isMatchoraSofaImage(product.image);
+          const isWardrobeImage = isMatchoraWardrobeImage(product.image);
+          const galleryCategory = isWardrobeImage
+            ? "wardrobes"
+            : isSofaImage
+              ? "sofas"
+              : null;
+          const productImage = (
+            <Image
+              src={product.image}
+              alt={`${product.group} ${product.name}`}
+              fill
+              priority={index === 0}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className={
+                isWardrobeImage
+                  ? imageStyles.wardrobeImage
+                  : isSofaImage
+                    ? imageStyles.sofaImage
+                    : "object-cover"
+              }
+            />
+          );
+
+          return (
+            <article
+              key={product.image}
+              className="grid h-[400px] grid-rows-[220px_180px] overflow-hidden border border-white/10 bg-charcoal md:h-[360px] md:grid-cols-2 md:grid-rows-1"
+            >
+              <div
+                className={`relative h-full w-full ${
+                  isSofaImage ? imageStyles.sofaImageStage : ""
+                }`}
+              >
+                {galleryCategory ? (
+                  <Link
+                    href={`/gallery/matchora?category=${galleryCategory}`}
+                    aria-label={`View ${product.name} in the Matchora gallery`}
+                    className="absolute inset-0"
+                  >
+                    {productImage}
+                  </Link>
+                ) : (
+                  productImage
+                )}
               </div>
-              <div className="flex flex-col justify-end p-8 md:p-12">
-                <h2 className="mt-3 font-heading text-3xl tracking-[-0.04em] md:text-5xl">
+              <div className="flex h-full flex-col justify-center p-6 md:p-10">
+                <h2 className="min-h-[44px] font-heading text-2xl tracking-[-0.04em] md:min-h-[60px] md:text-5xl">
                   {product.group} | {product.name}
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-7 text-white/65">
+                <p className="mt-3 min-h-[56px] max-w-md text-sm leading-7 text-white/65">
                   {product.copy}
                 </p>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <div className="mt-16 flex justify-center">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BrandChooser from "@/components/BrandChooser";
+import ProductsShowcase from "@/components/ProductsShowcase";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  return <BrandChooser collection="products" />;
+  return <ProductsShowcase />;
 }
