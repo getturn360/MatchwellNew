@@ -133,7 +133,7 @@ export const infrastructure = [
   {
     title: "Joinery Benches",
     copy: "Where carpenters lock grain to grain.",
-    image: "/infrastructure/joinery.jpg",
+    image: "/infrastructure/joining-1-.jpg",
   },
   {
     title: "Polish Room",

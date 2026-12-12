@@ -133,7 +133,7 @@ export default function HeroSection() {
       className="relative flex h-svh items-end overflow-hidden bg-black"
     >
       <Image
-        src="/hero/hero-still.jpg"
+        src="/hero/hero.jpg"
         alt=""
         fill
         priority

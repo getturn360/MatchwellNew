@@ -29,7 +29,7 @@ export default function PageLoader() {
     const hero = new window.Image();
     hero.onload = markLoaded;
     hero.onerror = markLoaded;
-    hero.src = "/hero/hero-still.jpg";
+    hero.src = "/hero/hero.jpg";
     if (hero.complete) markLoaded();
 
     if (document.readyState === "complete") {

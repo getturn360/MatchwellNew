@@ -4,10 +4,6 @@ import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { registerGsap, ScrollTrigger } from "@/animations/gsap";
 
-const ManufacturingSection = dynamic(
-  () => import("@/sections/ManufacturingSection"),
-  { ssr: true },
-);
 const ProductsSection = dynamic(() => import("@/sections/ProductsSection"), {
   ssr: true,
 });
@@ -49,7 +45,6 @@ export default function HomeBelowFold() {
 
   return (
     <>
-      <ManufacturingSection />
       <ProductsSection />
       <GallerySection />
       <WhyMatchwellSection />

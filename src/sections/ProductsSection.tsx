@@ -4,7 +4,32 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap, registerGsap } from "@/animations/gsap";
 import AnimatedButton from "@/components/AnimatedButton";
-import { products } from "@/lib/site";
+
+const homeProducts = [
+  {
+    title: "Wardrobe",
+    copy: "Thoughtful storage, designed to bring calm and character to your room.",
+    image:
+      "/products/matchora/wardrobes/wardrobe-02-exterior-01.png",
+  },
+  {
+    title: "Cots",
+    copy: "Warm, enduring bedroom pieces made to feel at home for years.",
+    image: "/products/matchora/cotsets/cotset-01-exterior-01.png",
+  },
+  
+  {
+    title: "Shoe Rack",
+    copy: "A neat home for everyday footwear, designed to keep your entry calm.",
+    image:
+      "/products/matchora/shoe rack/shoe rack-01-exterior-01.png",
+  },
+  {
+    title: "TV Unit",
+    copy: "A considered centrepiece for your living room, with space for what matters.",
+    image: "/products/matchora/tv/tv unit-01-exterior.png",
+  },
+];
 
 export default function ProductsSection() {
   const root = useRef<HTMLElement>(null);
@@ -18,11 +43,10 @@ export default function ProductsSection() {
       cards.forEach((card, index) => {
         gsap.fromTo(
           card,
-          { y: 80, scale: 0.92, filter: "blur(8px)" },
+          { y: 80, scale: 0.92 },
           {
             y: 0,
             scale: 1,
-            filter: "blur(0px)",
             ease: "none",
             scrollTrigger: {
               trigger: card,
@@ -32,6 +56,24 @@ export default function ProductsSection() {
             },
           },
         );
+        const image = card.querySelector<HTMLElement>(".product-image");
+        if (image) {
+          gsap.fromTo(
+            image,
+            { filter: "blur(14px)", opacity: 0.55 },
+            {
+              filter: "blur(0px)",
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 80%",
+                end: "top 30%",
+                scrub: true,
+              },
+            },
+          );
+        }
         if (index < cards.length - 1) {
           gsap.to(card, {
             scale: 0.9,
@@ -65,7 +107,7 @@ export default function ProductsSection() {
         <AnimatedButton href="/products">View all products</AnimatedButton>
       </div>
       <div className="relative mt-16 space-y-8 md:space-y-[12vh]">
-        {products.slice(0, 5).map((product) => (
+        {homeProducts.map((product) => (
           <article
             key={product.title}
             className="product-card sticky top-24 overflow-hidden rounded-sm border border-white/10 bg-charcoal md:top-28"
@@ -76,8 +118,9 @@ export default function ProductsSection() {
                   src={product.image}
                   alt={product.title}
                   fill
+                  loading="lazy"
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
+                  className="product-image object-cover"
                 />
               </div>
               <div className="flex flex-col justify-end p-8 md:p-14">
