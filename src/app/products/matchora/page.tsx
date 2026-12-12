@@ -5,9 +5,14 @@ import AnimatedButton from "@/components/AnimatedButton";
 import imageStyles from "@/components/MatchoraProductImage.module.css";
 import { matchoraProducts } from "@/data/matchora-products";
 import {
+  isMatchoraCotsetImage,
+  isMatchoraDressingTableImage,
+  isMatchoraShoeRackImage,
   isMatchoraSofaImage,
+  isMatchoraTvImage,
   isMatchoraWardrobeImage,
 } from "@/lib/matchora-images";
+import productStyles from "./MatchoraProducts.module.css";
 
 export const metadata: Metadata = {
   title: "Matchora Products",
@@ -43,16 +48,32 @@ export default function MatchoraProductsPage() {
         {matchoraProducts.map((product, index) => {
           const isSofaImage = isMatchoraSofaImage(product.image);
           const isWardrobeImage = isMatchoraWardrobeImage(product.image);
+          const isCotsetImage = isMatchoraCotsetImage(product.image);
+          const isDressingTableImage =
+            isMatchoraDressingTableImage(product.image);
+          const isShoeRackImage = isMatchoraShoeRackImage(product.image);
+          const isTvImage = isMatchoraTvImage(product.image);
           const galleryCategory = isWardrobeImage
             ? "wardrobes"
             : isSofaImage
               ? "sofas"
+              : isCotsetImage
+                ? "cots"
+                : isTvImage
+                  ? "tv-units"
+                  : isShoeRackImage
+                    ? "shoe-racks"
+                    : isDressingTableImage
+                      ? "dressing-tables"
               : null;
           const productImage = (
             <Image
               src={product.image}
               alt={`${product.group} ${product.name}`}
               fill
+              unoptimized={
+                isDressingTableImage || isShoeRackImage || isTvImage
+              }
               priority={index === 0}
               sizes="(min-width: 768px) 50vw, 100vw"
               className={
@@ -60,6 +81,10 @@ export default function MatchoraProductsPage() {
                   ? imageStyles.wardrobeImage
                   : isSofaImage
                     ? imageStyles.sofaImage
+                    : isDressingTableImage ||
+                        isShoeRackImage ||
+                        isTvImage
+                      ? productStyles.fullImage
                     : "object-cover"
               }
             />

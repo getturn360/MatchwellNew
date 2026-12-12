@@ -8,8 +8,11 @@ import { useRef, useState, type PointerEvent } from "react";
 import { products as matchwellProducts } from "@/lib/site";
 import { matchoraProducts } from "@/data/matchora-products";
 import {
+  isMatchoraDressingTableImage,
+  isMatchoraShoeRackImage,
   isMatchoraSofaImage,
   isMatchoraStyledImage,
+  isMatchoraTvImage,
   isMatchoraWardrobeImage,
 } from "@/lib/matchora-images";
 import imageStyles from "./MatchoraProductImage.module.css";
@@ -232,6 +235,13 @@ export default function ProductsShowcase() {
                       }}
                       className="group flex h-[400px] flex-col"
                     >
+                      {(() => {
+                        const isFullImage =
+                          isMatchoraDressingTableImage(product.image) ||
+                          isMatchoraShoeRackImage(product.image) ||
+                          isMatchoraTvImage(product.image);
+
+                        return (
                       <div
                         className={`relative h-[220px] shrink-0 overflow-hidden bg-charcoal ${
                           isMatchoraStyledImage(product.image)
@@ -243,16 +253,23 @@ export default function ProductsShowcase() {
                           src={product.image}
                           alt={`${product.group} ${product.name}`}
                           fill
+                          unoptimized={isFullImage}
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className={`transition-transform duration-700 ease-out group-hover:scale-[1.035] ${
-                            isMatchoraWardrobeImage(product.image)
-                              ? imageStyles.wardrobeImage
-                              : isMatchoraSofaImage(product.image)
-                                ? imageStyles.sofaImage
-                                : "object-cover"
-                          }`}
+                          className={
+                            isFullImage
+                              ? styles.matchoraFullImage
+                              : `transition-transform duration-700 ease-out group-hover:scale-[1.035] ${
+                                  isMatchoraWardrobeImage(product.image)
+                                    ? imageStyles.wardrobeImage
+                                    : isMatchoraSofaImage(product.image)
+                                      ? imageStyles.sofaImage
+                                      : "object-cover"
+                                }`
+                          }
                         />
                       </div>
+                        );
+                      })()}
                       <p className="mt-5 min-h-[15px] text-[10px] tracking-[0.2em] text-copper uppercase">
                         {String(index + 1).padStart(2, "0")} / {product.group}
                       </p>
@@ -411,6 +428,13 @@ function MobileCollectionShowcase() {
                             }}
                             className="group flex h-[400px] flex-col"
                           >
+                            {(() => {
+                              const isFullImage =
+                                isMatchoraDressingTableImage(product.image) ||
+                                isMatchoraShoeRackImage(product.image) ||
+                                isMatchoraTvImage(product.image);
+
+                              return (
                             <div
                               className={`relative h-[220px] shrink-0 overflow-hidden bg-charcoal ${
                                 isMatchoraStyledImage(product.image)
@@ -422,16 +446,23 @@ function MobileCollectionShowcase() {
                                 src={product.image}
                                 alt={`${product.group} ${product.name}`}
                                 fill
+                                unoptimized={isFullImage}
                                 sizes="(min-width: 640px) 50vw, 100vw"
-                                className={`transition-transform duration-700 ease-out group-hover:scale-[1.035] ${
-                                  isMatchoraWardrobeImage(product.image)
-                                    ? imageStyles.wardrobeImage
-                                    : isMatchoraSofaImage(product.image)
-                                      ? imageStyles.sofaImage
-                                      : "object-cover"
-                                }`}
+                                className={
+                                  isFullImage
+                                    ? styles.matchoraFullImage
+                                    : `transition-transform duration-700 ease-out group-hover:scale-[1.035] ${
+                                        isMatchoraWardrobeImage(product.image)
+                                          ? imageStyles.wardrobeImage
+                                          : isMatchoraSofaImage(product.image)
+                                            ? imageStyles.sofaImage
+                                            : "object-cover"
+                                      }`
+                                }
                               />
                             </div>
+                              );
+                            })()}
                             <p className="mt-4 min-h-[15px] text-[10px] tracking-[0.2em] text-copper uppercase">
                               {String(index + 1).padStart(2, "0")} / {product.group}
                             </p>

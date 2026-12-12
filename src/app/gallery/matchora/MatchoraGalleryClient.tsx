@@ -4,22 +4,33 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import imageStyles from "@/components/MatchoraProductImage.module.css";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { isMatchoraSofaImage } from "@/lib/matchora-images";
+import {
+  isMatchoraCotsetImage,
+  isMatchoraDressingTableImage,
+  isMatchoraShoeRackImage,
+  isMatchoraSofaImage,
+  isMatchoraTvImage,
+} from "@/lib/matchora-images";
+import galleryStyles from "./MatchoraGallery.module.css";
 
 const categories = [
   "All",
   "Storing | Wardrobe",
+  "Storing | Shoe Rack",
   "Lounging | Sofas",
   "Sleeping | Cots",
   "Living | TV Unit",
+  "Living | Dressing Table",
 ] as const;
 
 type GalleryCategory = (typeof categories)[number];
 const categoryBySlug: Record<string, GalleryCategory> = {
   wardrobes: "Storing | Wardrobe",
+  "shoe-racks": "Storing | Shoe Rack",
   sofas: "Lounging | Sofas",
   cots: "Sleeping | Cots",
   "tv-units": "Living | TV Unit",
+  "dressing-tables": "Living | Dressing Table",
 };
 
 type GalleryItem = {
@@ -33,7 +44,7 @@ type GalleryItem = {
 const wardrobeCategory: Exclude<GalleryCategory, "All"> = "Storing | Wardrobe";
 const sofaCategory: Exclude<GalleryCategory, "All"> = "Lounging | Sofas";
 const galleryItems: GalleryItem[] = [
-  ...Array.from({ length: 13 }, (_, index) => {
+  ...Array.from({ length: 14 }, (_, index) => {
     const number = String(index + 1).padStart(2, "0");
     const filename = `/products/matchora/wardrobes/wardrobe-${number}`;
 
@@ -43,10 +54,12 @@ const galleryItems: GalleryItem[] = [
       category: wardrobeCategory,
       exteriorImages: [`${filename}-exterior-01.png`],
       interiorImages:
-        index < 12 ? [`${filename}-interior-01.png`] : undefined,
+        index < 12 || index === 13
+          ? [`${filename}-interior-01.png`]
+          : undefined,
     };
   }),
-  ...Array.from({ length: 2 }, (_, index) => {
+  ...Array.from({ length: 3 }, (_, index) => {
     const number = String(index + 1).padStart(2, "0");
     const filename = `/products/matchora/sofas/sofa-${number}`;
 
@@ -55,24 +68,28 @@ const galleryItems: GalleryItem[] = [
       title: `Sofa ${number}`,
       category: sofaCategory,
       exteriorImages: [`${filename}-exterior-01.png`],
-      interiorImages: Array.from(
-        { length: 3 },
-        (_, interiorIndex) =>
-          `${filename}-interior-${String(interiorIndex + 1).padStart(2, "0")}.png`,
-      ),
+      interiorImages:
+        index < 2
+          ? Array.from(
+              { length: 3 },
+              (_, interiorIndex) =>
+                `${filename}-interior-${String(interiorIndex + 1).padStart(2, "0")}.png`,
+            )
+          : undefined,
     };
   }),
   {
     id: "cot-01",
     title: "A softer place to land",
     category: "Sleeping | Cots",
-    exteriorImages: ["/products/beds.jpg"],
-  },
-  {
-    id: "cot-02",
-    title: "Quiet details, considered",
-    category: "Sleeping | Cots",
-    exteriorImages: ["/products/product_4.jpeg"],
+    exteriorImages: [
+      "/products/matchora/cotsets/cotset-01-exterior-01.png",
+    ],
+    interiorImages: Array.from(
+      { length: 6 },
+      (_, interiorIndex) =>
+        `/products/matchora/cotsets/cotset-01-interior-${String(interiorIndex + 1).padStart(2, "0")}.png`,
+    ),
   },
   {
     id: "tv-unit-01",
@@ -85,6 +102,35 @@ const galleryItems: GalleryItem[] = [
     title: "Designed around your home",
     category: "Living | TV Unit",
     exteriorImages: ["/products/product_8.jpeg"],
+  },
+  ...Array.from({ length: 3 }, (_, index) => {
+    const filenameNumber = String(index + 1).padStart(2, "0");
+    const displayNumber = String(index + 3).padStart(2, "0");
+
+    return {
+      id: `tv-unit-${displayNumber}`,
+      title: `TV Unit ${displayNumber}`,
+      category: "Living | TV Unit" as const,
+      exteriorImages: [
+        `/products/matchora/tv/tv unit-${filenameNumber}-exterior.png`,
+      ],
+    };
+  }),
+  {
+    id: "shoe-rack-01",
+    title: "Shoe Rack 01",
+    category: "Storing | Shoe Rack",
+    exteriorImages: [
+      "/products/matchora/shoe rack/shoe rack-01-exterior-01.png",
+    ],
+  },
+  {
+    id: "dressing-table-01",
+    title: "Dressing Table 01",
+    category: "Living | Dressing Table",
+    exteriorImages: [
+      "/products/matchora/dressing table/dressing table-01-exterior-01.png",
+    ],
   },
 ];
 
@@ -116,19 +162,18 @@ function GalleryImage({
       </div>
     );
   }
-
   return (
     <Image
       src={src}
       alt={alt}
       fill
       sizes={sizes}
+      unoptimized
       className={className}
       onError={() => setUnavailable(true)}
     />
   );
 }
-
 function GalleryProductCard({
   item,
   onSelect,
@@ -176,6 +221,12 @@ function GalleryProductCard({
   const image = imageSequence[currentImageIndex];
   const isWardrobe = item.category === wardrobeCategory;
   const isSofaImage = isMatchoraSofaImage(image);
+  const isCotsetImage = isMatchoraCotsetImage(image);
+  const isDressingTableImage = isMatchoraDressingTableImage(image);
+  const isShoeRackImage = isMatchoraShoeRackImage(image);
+  const isTvImage = isMatchoraTvImage(image);
+  const isCotsetExteriorImage =
+    isCotsetImage && image.includes("-exterior-");
 
   const handleMouseEnter = () => {
     setCurrentImageIndex(0);
@@ -194,10 +245,10 @@ function GalleryProductCard({
       onMouseLeave={handleMouseLeave}
       onClick={() => onSelect(item.id)}
       aria-label={`View ${item.title}`}
-      className="group flex h-full flex-col overflow-hidden border border-white/10 bg-charcoal text-left transition-colors hover:border-copper/50"
+      className="group flex h-full flex-col overflow-hidden border border-white/10 bg-charcoal text-left"
     >
       <div
-        className={`relative aspect-[2.4/1] ${
+        className={`relative ${galleryStyles.galleryImageStage} ${
           isSofaImage ? imageStyles.sofaImageStage : ""
         }`}
       >
@@ -208,10 +259,18 @@ function GalleryProductCard({
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className={`${imageStyles.viewTransition} ${
             isWardrobe
-              ? imageStyles.wardrobeImage
+              ? galleryStyles.galleryImage
               : isSofaImage
-                ? `${imageStyles.sofaImage} transition-transform duration-500 group-hover:scale-[1.03]`
-                : "object-cover transition-transform duration-500 group-hover:scale-105"
+                ? `${galleryStyles.galleryImage} transition-transform duration-500 group-hover:scale-[1.03]`
+                : isCotsetExteriorImage
+                  ? `${galleryStyles.cotsetImage} ${galleryStyles.cotsetExteriorImage}`
+                  : isCotsetImage
+                    ? `${galleryStyles.cotsetImage} ${galleryStyles.cotsetInteriorImage}`
+                  : isDressingTableImage ||
+                      isShoeRackImage ||
+                      isTvImage
+                    ? galleryStyles.galleryImage
+                : galleryStyles.galleryImage
           }`}
         />
       </div>
@@ -311,6 +370,9 @@ export default function MatchoraGalleryClient({
             {selectedProductImages.map(({ src, view, index }) => {
               const isWardrobe = selectedProduct.category === wardrobeCategory;
               const isSofaImage = src ? isMatchoraSofaImage(src) : false;
+              const isCotsetImage = src
+                ? isMatchoraCotsetImage(src)
+                : false;
 
               return (
                 <article
@@ -335,6 +397,8 @@ export default function MatchoraGalleryClient({
                             ? imageStyles.wardrobeImage
                             : isSofaImage
                               ? imageStyles.sofaImage
+                              : isCotsetImage
+                                ? "object-contain"
                               : "object-cover"
                         }
                       />
