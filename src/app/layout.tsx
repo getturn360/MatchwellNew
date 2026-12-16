@@ -20,21 +20,21 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://matchwellfurniture.in"),
 
   title: {
-    // default: "Matchwell Furniture — Wooden Furniture, Built to Last",
-    default: "Furniture Manufacturer Across South India | MATCHWELL",
+    default: "Matchwell Furniture — Wooden Furniture, Built to Last",
+    // default: "Furniture Manufacturer Across South India | MATCHWELL",
     template: "%s · Matchwell Furniture",
   },
 
   description:
-    // "With over 30 years of expertise in Kollam, Matchwell Furniture crafts wooden home and office furniture — wardrobes, kitchens, beds, and custom timber pieces.",
-    "A trusted furniture manufacturer in South India, creating furniture for homes and offices with practical designs and lasting quality. Explore MATCHWELL.",
+    "With over 30 years of expertise in Kollam, Matchwell Furniture crafts wooden home and office furniture — wardrobes, kitchens, beds, and custom timber pieces.",
+    // "A trusted furniture manufacturer in South India, creating furniture for homes and offices with practical designs and lasting quality. Explore MATCHWELL.",
 
   openGraph: {
-    // title: "Matchwell Furniture",
-    title:"Thoughtful Furniture for Everyday Living | MATCHWELL",
+    title: "Matchwell Furniture",
+    // title:"Thoughtful Furniture for Everyday Living | MATCHWELL",
     description:
-      // "Cinematic craft. Thirty years of furniture for homes and offices across Kerala.",
-      "Bring comfort and function to every space with MATCHWELL furniture, made for homes, workplaces and commercial interiors across South India.",
+      "Cinematic craft. Thirty years of furniture for homes and offices across Kerala.",
+      // "Bring comfort and function to every space with MATCHWELL furniture, made for homes, workplaces and commercial interiors across South India.",
     siteName: "MATCHWELL",
     locale: "en_IN",
     type: "website",
@@ -95,6 +95,11 @@ export default function RootLayout({
       name="google-site-verification"
       content="toh-TV1ze3H7JTSKPywT0pWYybQGbVQwsXeVrMismqo"
     />
+
+<meta
+ name="msvalidate.01" 
+content="898E2A8D1803756FD4355210A0D82F88" />
+
   </head>
 
   <body className="bg-black antialiased">
