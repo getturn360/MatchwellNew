@@ -14,24 +14,69 @@ const space = Space_Grotesk({
   variable: "--font-space",
 });
 
+
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://matchwellfurniture.in"),
+
   title: {
-    default: "Matchwell Furniture — Wooden Furniture, Built to Last",
+    // default: "Matchwell Furniture — Wooden Furniture, Built to Last",
+    default: "Furniture Manufacturer Across South India | MATCHWELL",
     template: "%s · Matchwell Furniture",
   },
+
   description:
-    "With over 30 years of expertise in Kollam, Matchwell Furniture crafts wooden home and office furniture — wardrobes, kitchens, beds, and custom timber pieces.",
+    // "With over 30 years of expertise in Kollam, Matchwell Furniture crafts wooden home and office furniture — wardrobes, kitchens, beds, and custom timber pieces.",
+    "A trusted furniture manufacturer in South India, creating furniture for homes and offices with practical designs and lasting quality. Explore MATCHWELL.",
+
   openGraph: {
+    // title: "Matchwell Furniture",
+    title:"Thoughtful Furniture for Everyday Living | MATCHWELL",
+    description:
+      // "Cinematic craft. Thirty years of furniture for homes and offices across Kerala.",
+      "Bring comfort and function to every space with MATCHWELL furniture, made for homes, workplaces and commercial interiors across South India.",
+    siteName: "MATCHWELL",
+    locale: "en_IN",
+    type: "website",
+    url: "https://matchwellfurniture.in",
+  },
+
+  twitter: {
+    card: "summary_large_image",
     title: "Matchwell Furniture",
     description:
       "Cinematic craft. Thirty years of furniture for homes and offices across Kerala.",
-    type: "website",
   },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
   icons: {
     icon: "/brand/favicon.png",
     apple: "/apple-icon.png",
   },
 };
+
+// export const metadata: Metadata = {
+//   title: {
+//     default: "Matchwell Furniture — Wooden Furniture, Built to Last",
+//     template: "%s · Matchwell Furniture",
+//   },
+//   description:
+//     "With over 30 years of expertise in Kollam, Matchwell Furniture crafts wooden home and office furniture — wardrobes, kitchens, beds, and custom timber pieces.",
+//   openGraph: {
+//     title: "Matchwell Furniture",
+//     description:
+//       "Cinematic craft. Thirty years of furniture for homes and offices across Kerala.",
+//     type: "website",
+//   },
+//   icons: {
+//     icon: "/brand/favicon.png",
+//     apple: "/apple-icon.png",
+//   },
+// };
 
 export default function RootLayout({
   children,

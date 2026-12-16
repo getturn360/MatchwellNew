@@ -3,11 +3,37 @@ import BrandLogo from "@/components/BrandLogo";
 import AboutPageVisual from "./AboutPageVisual";
 import { aboutPage, site } from "@/lib/site";
 
+// export const metadata: Metadata = {
+//   title: "About",
+//   description:
+//     "Matchwell Furniture has been crafting quality wooden furniture in Kollam for over 30 years — tradition, innovation, and pieces built to last.",
+// };
+
+
+
+
 export const metadata: Metadata = {
-  title: "About",
+  title: {
+    absolute: "Furniture Brand in South India | MATCHWELL",
+  },
   description:
-    "Matchwell Furniture has been crafting quality wooden furniture in Kollam for over 30 years — tradition, innovation, and pieces built to last.",
+    "Discover our furniture brand in South India: MATCHWELL brings everyday quality, while MATCHORA offers premium designs. Explore our story today.",
+  openGraph: {
+    title: "Our Story: Everyday Quality, Premium Design",
+    description:
+      "Discover the people, values and craftsmanship behind MATCHWELL and MATCHORA, bringing dependable everyday furniture and considered premium designs to modern spaces.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Meet MATCHWELL & MATCHORA",
+    description:
+      "Explore our story, craftsmanship and two furniture collections shaped for different ways of living.",
+  },
 };
+
+
+
 
 export default function AboutPage() {
   return (

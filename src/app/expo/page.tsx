@@ -7,11 +7,34 @@ import { expoFair, pastExpos, upcomingExpos } from "@/lib/expo";
 import { featuredGallery } from "@/lib/gallery";
 import { site } from "@/lib/site";
 
+// export const metadata: Metadata = {
+//   title: "Expo — Matchwell at HIFF",
+//   description:
+//     "Matchwell Furniture exhibits at the Hindustan International Furniture Fair (HIFF). Upcoming and past stalls — we participate; we do not organise the fair.",
+// };
+
+
+
 export const metadata: Metadata = {
-  title: "Expo — Matchwell at HIFF",
+  title: {
+    absolute: "Furniture Expo & Events in South India | MATCHWELL",
+  },
   description:
-    "Matchwell Furniture exhibits at the Hindustan International Furniture Fair (HIFF). Upcoming and past stalls — we participate; we do not organise the fair.",
+    "Meet MATCHWELL and discover MATCHORA at a furniture exhibition in South India, with everyday collections and premium designs for varied spaces. Visit us.",
+  openGraph: {
+    title: "Meet MATCHWELL at Furniture Expos",
+    description:
+      "See our collections up close, explore practical and premium furniture ideas, and connect with the MATCHWELL team at industry events across South India.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Meet MATCHWELL at Furniture Expos",
+    description:
+      "Discover MATCHWELL collections and MATCHORA premium designs at furniture events across South India.",
+  },
 };
+
 
 export default function ExpoIndexPage() {
   const upcoming = upcomingExpos();
