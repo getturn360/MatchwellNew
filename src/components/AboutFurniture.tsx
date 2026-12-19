@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useRef, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Bounds,
@@ -99,6 +99,13 @@ function WoodBar({
 function Chair({ progressRef }: Props) {
   const group = useRef<THREE.Group>(null);
   const wood = useWoodMaterial();
+
+  useEffect(() => {
+    return () => {
+      wood.map?.dispose();
+      wood.dispose();
+    };
+  }, [wood]);
 
   const legX = 0.2;
   const frontZ = 0.185;
