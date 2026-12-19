@@ -136,7 +136,8 @@ export default function HeroSection() {
         src="/hero/hero.jpg"
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
         quality={80}
         sizes="100vw"
         className="hero-media object-cover scale-105"

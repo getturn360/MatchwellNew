@@ -26,12 +26,6 @@ export default function PageLoader() {
       target = 100;
     };
 
-    const hero = new window.Image();
-    hero.onload = markLoaded;
-    hero.onerror = markLoaded;
-    hero.src = "/hero/hero.jpg";
-    if (hero.complete) markLoaded();
-
     if (document.readyState === "complete") {
       markLoaded();
     } else {
