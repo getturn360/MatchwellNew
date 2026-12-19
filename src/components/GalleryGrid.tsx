@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
 import type { GalleryItem } from "@/lib/gallery";
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 type Props = {
   items: GalleryItem[];

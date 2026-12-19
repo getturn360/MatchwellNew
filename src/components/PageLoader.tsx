@@ -86,8 +86,8 @@ export default function PageLoader() {
         <Image
           src="/brand/logo.png"
           alt=""
-          width={180}
-          height={48}
+          width={568}
+          height={164}
           priority
           className="h-10 w-auto object-contain md:h-12"
         />

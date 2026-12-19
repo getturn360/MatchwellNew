@@ -11,8 +11,8 @@ export default function BrandLogo({ className, priority }: Props) {
     <Image
       src="/brand/logo.png"
       alt="Matchwell Furniture"
-      width={180}
-      height={48}
+      width={568}
+      height={164}
       priority={priority}
       className={cn("h-9 w-auto object-contain object-left", className)}
     />
